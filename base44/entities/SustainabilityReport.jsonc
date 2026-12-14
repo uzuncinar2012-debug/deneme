@@ -1,0 +1,116 @@
+{
+  "name": "SustainabilityReport",
+  "type": "object",
+  "properties": {
+    "certificate_no": {
+      "type": "string",
+      "title": "Sertifika No"
+    },
+    "order_id": {
+      "type": "string",
+      "title": "Sipari\u015f"
+    },
+    "order_no": {
+      "type": "string",
+      "title": "Sipari\u015f No"
+    },
+    "buyer_id": {
+      "type": "string",
+      "title": "Al\u0131c\u0131"
+    },
+    "buyer_name": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 Ad\u0131"
+    },
+    "seller_id": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "seller_name": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 Ad\u0131"
+    },
+    "meters": {
+      "type": "number",
+      "title": "Kuma\u015f (metre)"
+    },
+    "kilograms": {
+      "type": "number",
+      "title": "Kuma\u015f (kg)"
+    },
+    "materials": {
+      "type": "string",
+      "title": "Malzeme"
+    },
+    "water_liters": {
+      "type": "number",
+      "title": "Tahmini Su Tasarrufu (L)"
+    },
+    "co2_kg": {
+      "type": "number",
+      "title": "Tahmini CO\u2082 Azalt\u0131m\u0131 (kg)"
+    },
+    "waste_kg": {
+      "type": "number",
+      "title": "\u00d6nlenen Tekstil At\u0131\u011f\u0131 (kg)"
+    },
+    "buyer_savings": {
+      "type": "number",
+      "title": "Al\u0131c\u0131 Tasarrufu (TL)"
+    },
+    "seller_revenue": {
+      "type": "number",
+      "title": "Sat\u0131c\u0131 Geliri (TL)"
+    },
+    "commission": {
+      "type": "number",
+      "title": "Platform Komisyonu (TL)"
+    },
+    "factors": {
+      "type": "object",
+      "title": "Kullan\u0131lan Katsay\u0131lar"
+    },
+    "method_note": {
+      "type": "string",
+      "title": "Hesaplama Y\u00f6ntemi"
+    }
+  },
+  "required": [
+    "order_id",
+    "buyer_id",
+    "seller_id",
+    "meters"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "title": "Kullan\u0131c\u0131"
+    },
+    "title": {
+      "type": "string",
+      "title": "Ba\u015fl\u0131k"
+    },
+    "body": {
+      "type": "string",
+      "title": "\u0130\u00e7erik"
+    },
+    "type": {
+      "type": "string",
+      "title": "T\u00fcr",
+      "enum": [
+        "siparis",
+        "odeme",
+        "numune",
+        "mesaj",
+        "kargo",
+        "stok",
+        "kredi",
+        "uyelik",
+        "sertifika",
+        "sistem"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "pink",
+        "blue",
+        "yellow",
+        "gray",
+        "gray",
+        "green",
+        "gray"
+      ]
+    },
+    "link": {
+      "type": "string",
+      "title": "Ba\u011flant\u0131"
+    },
+    "read": {
+      "type": "boolean",
+      "title": "Okundu",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "data.user_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

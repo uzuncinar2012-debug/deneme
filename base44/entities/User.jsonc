@@ -1,0 +1,120 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "account_type": {
+      "type": "string",
+      "title": "Hesap T\u00fcr\u00fc",
+      "enum": [
+        "corporate",
+        "merchant",
+        "consumer"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "description": "Yaln\u0131zca sunucu taraf\u0131ndan, hesap t\u00fcr\u00fc se\u00e7imi do\u011fruland\u0131ktan sonra atan\u0131r.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefon"
+    },
+    "city": {
+      "type": "string",
+      "title": "\u015eehir"
+    },
+    "company_name": {
+      "type": "string",
+      "title": "Firma / Ma\u011faza Ad\u0131"
+    },
+    "tax_number": {
+      "type": "string",
+      "title": "Vergi No"
+    },
+    "tax_office": {
+      "type": "string",
+      "title": "Vergi Dairesi"
+    },
+    "website": {
+      "type": "string",
+      "title": "Web Sitesi"
+    },
+    "about": {
+      "type": "string",
+      "title": "Hakk\u0131nda"
+    },
+    "entrepreneur_status": {
+      "type": "string",
+      "title": "Giri\u015fimci Deste\u011fi",
+      "enum": [
+        "none",
+        "woman",
+        "young",
+        "small"
+      ],
+      "enumColors": [
+        "gray",
+        "pink",
+        "blue",
+        "green"
+      ],
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verified": {
+      "type": "boolean",
+      "title": "Do\u011frulanm\u0131\u015f Hesap",
+      "default": false,
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "premium_until": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Premium Biti\u015f",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "ai_bonus_credits": {
+      "type": "number",
+      "title": "Ek AI Kredisi",
+      "default": 0,
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "title": "Kurulum Tamam",
+      "default": false
+    }
+  }
+}

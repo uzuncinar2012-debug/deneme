@@ -1,0 +1,148 @@
+{
+  "name": "Store",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Ma\u011faza Ad\u0131"
+    },
+    "type": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 T\u00fcr\u00fc",
+      "enum": [
+        "corporate",
+        "merchant"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "city": {
+      "type": "string",
+      "title": "\u015eehir"
+    },
+    "description": {
+      "type": "string",
+      "title": "A\u00e7\u0131klama"
+    },
+    "logo_url": {
+      "type": "string",
+      "title": "Logo"
+    },
+    "cover_url": {
+      "type": "string",
+      "title": "Kapak G\u00f6rseli"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefon"
+    },
+    "website": {
+      "type": "string",
+      "title": "Web Sitesi"
+    },
+    "verified": {
+      "type": "boolean",
+      "title": "Do\u011frulanm\u0131\u015f",
+      "default": false
+    },
+    "featured": {
+      "type": "boolean",
+      "title": "\u00d6ne \u00c7\u0131kan",
+      "default": false
+    },
+    "sample_free": {
+      "type": "boolean",
+      "title": "Numune \u00dccretsiz",
+      "default": false
+    },
+    "sample_price": {
+      "type": "number",
+      "title": "Numune \u00dccreti (TL)",
+      "default": 0
+    },
+    "shipping_price": {
+      "type": "number",
+      "title": "Numune Kargo \u00dccreti (TL)",
+      "default": 0
+    },
+    "min_order_note": {
+      "type": "string",
+      "title": "Sipari\u015f Notu"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "pending",
+        "active",
+        "suspended"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "active"
+    },
+    "rating": {
+      "type": "number",
+      "title": "Puan",
+      "default": 0
+    },
+    "review_count": {
+      "type": "number",
+      "title": "De\u011ferlendirme Say\u0131s\u0131",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "active"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

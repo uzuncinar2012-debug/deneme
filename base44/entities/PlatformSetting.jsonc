@@ -1,0 +1,118 @@
+{
+  "name": "PlatformSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "title": "Anahtar"
+    },
+    "free_daily_credits": {
+      "type": "number",
+      "title": "\u00dccretsiz G\u00fcnl\u00fck AI Kredisi",
+      "default": 7
+    },
+    "free_image_limit": {
+      "type": "number",
+      "title": "\u00dccretsiz G\u00fcnl\u00fck G\u00f6rsel Limiti",
+      "default": 3
+    },
+    "credit_pack_size": {
+      "type": "number",
+      "title": "Kredi Paketi Boyutu",
+      "default": 20
+    },
+    "credit_pack_price": {
+      "type": "number",
+      "title": "Kredi Paketi Fiyat\u0131 (TL)",
+      "default": 149
+    },
+    "premium_price_monthly": {
+      "type": "number",
+      "title": "Premium Ayl\u0131k \u00dccret (TL)",
+      "default": 349
+    },
+    "commission_corporate": {
+      "type": "number",
+      "title": "Kurumsal Komisyon Oran\u0131",
+      "default": 0.06
+    },
+    "commission_merchant": {
+      "type": "number",
+      "title": "Esnaf Komisyon Oran\u0131",
+      "default": 0.1
+    },
+    "featured_store_price": {
+      "type": "number",
+      "title": "\u00d6ne \u00c7\u0131kan Ma\u011faza \u00dccreti",
+      "default": 799
+    },
+    "featured_product_price": {
+      "type": "number",
+      "title": "\u00d6ne \u00c7\u0131kan \u00dcr\u00fcn \u00dccreti",
+      "default": 249
+    },
+    "spotlight_price": {
+      "type": "number",
+      "title": "Vitrin Paketi \u00dccreti",
+      "default": 1299
+    },
+    "water_per_kg": {
+      "type": "number",
+      "title": "Su Tasarrufu Katsay\u0131s\u0131 (L/kg)",
+      "default": 2700
+    },
+    "co2_per_kg": {
+      "type": "number",
+      "title": "CO\u2082 Katsay\u0131s\u0131 (kg CO\u2082e/kg)",
+      "default": 3.6
+    },
+    "waste_factor": {
+      "type": "number",
+      "title": "At\u0131k \u00d6nleme Katsay\u0131s\u0131",
+      "default": 1
+    },
+    "reference_price_per_meter": {
+      "type": "number",
+      "title": "Referans Yeni Kuma\u015f Fiyat\u0131 (TL/m)",
+      "default": 250
+    },
+    "support_campaign_months": {
+      "type": "number",
+      "title": "Giri\u015fimci Kampanyas\u0131 (ay)",
+      "default": 2
+    },
+    "banner_text": {
+      "type": "string",
+      "title": "Duyuru Metni"
+    },
+    "banner_link": {
+      "type": "string",
+      "title": "Duyuru Ba\u011flant\u0131s\u0131"
+    },
+    "method_note": {
+      "type": "string",
+      "title": "Etki Hesaplama Notu"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

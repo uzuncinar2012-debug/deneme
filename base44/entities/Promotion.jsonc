@@ -1,0 +1,112 @@
+{
+  "name": "Promotion",
+  "type": "object",
+  "properties": {
+    "seller_id": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "seller_name": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 Ad\u0131"
+    },
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "product_id": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn"
+    },
+    "type": {
+      "type": "string",
+      "title": "Paket",
+      "enum": [
+        "featured_product",
+        "featured_store",
+        "homepage",
+        "spotlight"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow"
+      ]
+    },
+    "days": {
+      "type": "number",
+      "title": "G\u00fcn",
+      "default": 30
+    },
+    "price": {
+      "type": "number",
+      "title": "\u00dccret (TL)"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "beklemede",
+        "aktif",
+        "suresi_doldu",
+        "iptal"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "beklemede"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Ba\u015flang\u0131\u00e7"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Biti\u015f"
+    }
+  },
+  "required": [
+    "seller_id",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

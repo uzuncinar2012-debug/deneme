@@ -1,0 +1,79 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "participants": {
+      "type": "array",
+      "title": "Kat\u0131l\u0131mc\u0131lar",
+      "items": {
+        "type": "string"
+      }
+    },
+    "buyer_id": {
+      "type": "string",
+      "title": "Al\u0131c\u0131"
+    },
+    "seller_id": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "store_name": {
+      "type": "string",
+      "title": "Ma\u011faza Ad\u0131"
+    },
+    "buyer_name": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 Ad\u0131"
+    },
+    "product_id": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn Ad\u0131"
+    },
+    "subject": {
+      "type": "string",
+      "title": "Konu"
+    },
+    "last_message": {
+      "type": "string",
+      "title": "Son Mesaj"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Son Mesaj Zaman\u0131"
+    }
+  },
+  "required": [
+    "participants",
+    "buyer_id",
+    "seller_id"
+  ],
+  "rls": {
+    "read": {
+      "data.participants": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "data.participants": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

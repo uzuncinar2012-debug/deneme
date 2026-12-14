@@ -1,0 +1,212 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn Ad\u0131"
+    },
+    "description": {
+      "type": "string",
+      "title": "A\u00e7\u0131klama"
+    },
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "store_name": {
+      "type": "string",
+      "title": "Ma\u011faza Ad\u0131"
+    },
+    "seller_name": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "seller_type": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 T\u00fcr\u00fc",
+      "enum": [
+        "corporate",
+        "merchant"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "title": "Kuma\u015f T\u00fcr\u00fc"
+    },
+    "color": {
+      "type": "string",
+      "title": "Renk"
+    },
+    "pattern": {
+      "type": "string",
+      "title": "Desen"
+    },
+    "gsm": {
+      "type": "number",
+      "title": "Gramaj (gr/m\u00b2)"
+    },
+    "width_cm": {
+      "type": "number",
+      "title": "En (cm)"
+    },
+    "quantity_meters": {
+      "type": "number",
+      "title": "Stok (metre)"
+    },
+    "min_order_meters": {
+      "type": "number",
+      "title": "Min. Sipari\u015f (metre)",
+      "default": 1
+    },
+    "price_per_meter": {
+      "type": "number",
+      "title": "Metre Fiyat\u0131 (TL)"
+    },
+    "quality_grade": {
+      "type": "string",
+      "title": "Kalite",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "A"
+    },
+    "defect_status": {
+      "type": "string",
+      "title": "Kusur Durumu",
+      "enum": [
+        "yok",
+        "hafif",
+        "belirgin"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "yok"
+    },
+    "sample_available": {
+      "type": "boolean",
+      "title": "Numune Verilebilir",
+      "default": true
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Ana G\u00f6rsel"
+    },
+    "image_urls": {
+      "type": "array",
+      "title": "G\u00f6rseller",
+      "items": {
+        "type": "string"
+      }
+    },
+    "city": {
+      "type": "string",
+      "title": "\u015eehir"
+    },
+    "composition": {
+      "type": "string",
+      "title": "Kompozisyon"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "pending",
+        "active",
+        "paused",
+        "sold_out",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "gray",
+        "red"
+      ],
+      "default": "active"
+    },
+    "featured": {
+      "type": "boolean",
+      "title": "\u00d6ne \u00c7\u0131kan",
+      "default": false
+    },
+    "is_demo": {
+      "type": "boolean",
+      "title": "Demo \u0130lan",
+      "default": false
+    },
+    "view_count": {
+      "type": "number",
+      "title": "G\u00f6r\u00fcnt\u00fclenme",
+      "default": 0
+    },
+    "ai_attributes": {
+      "type": "object",
+      "title": "AI \u00d6znitelikleri"
+    }
+  },
+  "required": [
+    "name",
+    "price_per_meter",
+    "quantity_meters"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "active"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

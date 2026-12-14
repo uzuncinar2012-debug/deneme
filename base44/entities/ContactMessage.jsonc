@@ -1,0 +1,64 @@
+{
+  "name": "ContactMessage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Ad Soyad"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-posta"
+    },
+    "subject": {
+      "type": "string",
+      "title": "Konu"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mesaj"
+    },
+    "account_type": {
+      "type": "string",
+      "title": "Kullan\u0131c\u0131 T\u00fcr\u00fc"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "yeni",
+        "okundu",
+        "yanitlandi"
+      ],
+      "enumColors": [
+        "yellow",
+        "gray",
+        "green"
+      ],
+      "default": "yeni"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

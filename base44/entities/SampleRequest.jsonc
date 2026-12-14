@@ -1,0 +1,144 @@
+{
+  "name": "SampleRequest",
+  "type": "object",
+  "properties": {
+    "buyer_id": {
+      "type": "string",
+      "title": "Talep Eden"
+    },
+    "buyer_name": {
+      "type": "string",
+      "title": "Talep Eden Ad\u0131"
+    },
+    "buyer_email": {
+      "type": "string",
+      "title": "E-posta"
+    },
+    "seller_id": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "store_name": {
+      "type": "string",
+      "title": "Ma\u011faza Ad\u0131"
+    },
+    "product_id": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn Ad\u0131"
+    },
+    "quantity_meters": {
+      "type": "number",
+      "title": "Numune Metresi",
+      "default": 1
+    },
+    "note": {
+      "type": "string",
+      "title": "Not"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "beklemede",
+        "onaylandi",
+        "reddedildi",
+        "odendi",
+        "kargoda",
+        "teslim_edildi"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "red",
+        "purple",
+        "purple",
+        "green"
+      ],
+      "default": "beklemede"
+    },
+    "sample_price": {
+      "type": "number",
+      "title": "Numune \u00dccreti",
+      "default": 0
+    },
+    "shipping_price": {
+      "type": "number",
+      "title": "Kargo \u00dccreti",
+      "default": 0
+    },
+    "total": {
+      "type": "number",
+      "title": "Toplam",
+      "default": 0
+    },
+    "rejection_reason": {
+      "type": "string",
+      "title": "Red Gerek\u00e7esi"
+    },
+    "cargo_company": {
+      "type": "string",
+      "title": "Kargo Firmas\u0131"
+    },
+    "tracking_no": {
+      "type": "string",
+      "title": "Takip No"
+    },
+    "address": {
+      "type": "object",
+      "title": "Teslimat Adresi"
+    }
+  },
+  "required": [
+    "buyer_id",
+    "seller_id",
+    "product_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

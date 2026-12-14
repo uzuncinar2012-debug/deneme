@@ -1,0 +1,178 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_no": {
+      "type": "string",
+      "title": "Sipari\u015f No"
+    },
+    "buyer_id": {
+      "type": "string",
+      "title": "Al\u0131c\u0131"
+    },
+    "buyer_name": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 Ad\u0131"
+    },
+    "buyer_email": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 E-posta"
+    },
+    "buyer_type": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 T\u00fcr\u00fc"
+    },
+    "seller_id": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131"
+    },
+    "seller_name": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 Ad\u0131"
+    },
+    "seller_type": {
+      "type": "string",
+      "title": "Sat\u0131c\u0131 T\u00fcr\u00fc"
+    },
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "items": {
+      "type": "array",
+      "title": "Kalemler",
+      "items": {
+        "type": "object"
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "title": "Ara Toplam"
+    },
+    "commission_rate": {
+      "type": "number",
+      "title": "Komisyon Oran\u0131"
+    },
+    "commission_amount": {
+      "type": "number",
+      "title": "Komisyon Tutar\u0131"
+    },
+    "total": {
+      "type": "number",
+      "title": "Genel Toplam"
+    },
+    "meters": {
+      "type": "number",
+      "title": "Toplam Metre"
+    },
+    "status": {
+      "type": "string",
+      "title": "Sipari\u015f Durumu",
+      "enum": [
+        "odeme_bekliyor",
+        "hazirlaniyor",
+        "kargoda",
+        "teslim_edildi",
+        "iptal"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green",
+        "red"
+      ],
+      "default": "odeme_bekliyor"
+    },
+    "payment_status": {
+      "type": "string",
+      "title": "\u00d6deme Durumu",
+      "enum": [
+        "beklemede",
+        "bildirildi",
+        "odendi",
+        "iade"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "beklemede"
+    },
+    "payment_method": {
+      "type": "string",
+      "title": "\u00d6deme Y\u00f6ntemi"
+    },
+    "payment_ref": {
+      "type": "string",
+      "title": "\u00d6deme Referans\u0131"
+    },
+    "shipping_address": {
+      "type": "object",
+      "title": "Teslimat Adresi"
+    },
+    "buyer_note": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 Notu"
+    },
+    "cargo_company": {
+      "type": "string",
+      "title": "Kargo Firmas\u0131"
+    },
+    "tracking_no": {
+      "type": "string",
+      "title": "Takip No"
+    },
+    "report_id": {
+      "type": "string",
+      "title": "Etki Sertifikas\u0131"
+    }
+  },
+  "required": [
+    "buyer_id",
+    "seller_id",
+    "items"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

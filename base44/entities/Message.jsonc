@@ -1,0 +1,59 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "title": "Sohbet"
+    },
+    "participants": {
+      "type": "array",
+      "title": "Kat\u0131l\u0131mc\u0131lar",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sender_id": {
+      "type": "string",
+      "title": "G\u00f6nderen"
+    },
+    "sender_name": {
+      "type": "string",
+      "title": "G\u00f6nderen Ad\u0131"
+    },
+    "body": {
+      "type": "string",
+      "title": "Mesaj"
+    },
+    "read": {
+      "type": "boolean",
+      "title": "Okundu",
+      "default": false
+    }
+  },
+  "required": [
+    "conversation_id",
+    "body",
+    "sender_id"
+  ],
+  "rls": {
+    "read": {
+      "data.participants": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "data.participants": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

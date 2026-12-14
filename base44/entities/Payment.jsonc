@@ -1,0 +1,117 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "title": "Kullan\u0131c\u0131"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Ad Soyad"
+    },
+    "type": {
+      "type": "string",
+      "title": "T\u00fcr",
+      "enum": [
+        "siparis",
+        "premium",
+        "kredi",
+        "promosyon",
+        "numune"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow",
+        "pink"
+      ]
+    },
+    "reference_id": {
+      "type": "string",
+      "title": "\u0130lgili Kay\u0131t"
+    },
+    "description": {
+      "type": "string",
+      "title": "A\u00e7\u0131klama"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Tutar (TL)"
+    },
+    "credits": {
+      "type": "number",
+      "title": "Kredi Adedi"
+    },
+    "months": {
+      "type": "number",
+      "title": "Ay"
+    },
+    "method": {
+      "type": "string",
+      "title": "Y\u00f6ntem"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "title": "Stripe Oturumu"
+    },
+    "status": {
+      "type": "string",
+      "title": "Durum",
+      "enum": [
+        "beklemede",
+        "bildirildi",
+        "onaylandi",
+        "reddedildi",
+        "iade"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "beklemede"
+    },
+    "note": {
+      "type": "string",
+      "title": "Not"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

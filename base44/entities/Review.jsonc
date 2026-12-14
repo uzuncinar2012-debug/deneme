@@ -1,0 +1,68 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "type": "string",
+      "title": "Ma\u011faza"
+    },
+    "product_id": {
+      "type": "string",
+      "title": "\u00dcr\u00fcn"
+    },
+    "order_id": {
+      "type": "string",
+      "title": "Sipari\u015f"
+    },
+    "buyer_id": {
+      "type": "string",
+      "title": "Al\u0131c\u0131"
+    },
+    "buyer_name": {
+      "type": "string",
+      "title": "Al\u0131c\u0131 Ad\u0131"
+    },
+    "rating": {
+      "type": "number",
+      "title": "Puan"
+    },
+    "comment": {
+      "type": "string",
+      "title": "Yorum"
+    }
+  },
+  "required": [
+    "store_id",
+    "rating"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
